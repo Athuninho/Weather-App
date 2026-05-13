@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nowcast | Premium Weather Forecast</title>
+    <meta name="description" content="Professional weather forecast with glassmorphism design, real-time updates, and interactive backgrounds.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark">
+    <!-- Animated Background Layer -->
+    <div id="bg-overlay" class="bg-overlay"></div>
+    <div id="weather-animation" class="weather-animation"></div>
+
+    <main class="app-container">
+        <!-- Header: Search & Controls -->
+        <header class="glass-container header">
+            <div class="logo">
+                <i class="fas fa-cloud-sun"></i>
+                <span>Nowcast</span>
+            </div>
+            
+            <div class="search-box">
+                <div class="input-wrapper">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                    <button id="voice-btn" title="Voice Search">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                    <button id="location-btn" title="Use my location">
+                        <i class="fas fa-location-crosshairs"></i>
+                    </button>
+                </div>
+                <div id="search-history" class="search-history hidden">
+                    <!-- History items will be injected here -->
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="unit-toggle" class="control-btn" title="Toggle Celsius/Fahrenheit">
+                    <span id="unit-label">°C</span>
+                </button>
+                <button id="theme-toggle" class="control-btn" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left Column: Current Weather -->
+            <section class="current-weather glass-container" id="current-weather">
+                <div class="loading-overlay">
+                    <div class="spinner"></div>
+                </div>
+                <!-- Content injected via JS -->
+            </section>
+
+            <!-- Right Column: Details & Forecasts -->
+            <div class="details-column">
+                <!-- Weather Details Grid -->
+                <section class="weather-details-grid">
+                    <div class="detail-card glass-container" id="humidity-card">
+                        <i class="fas fa-droplet"></i>
+                        <div class="detail-info">
+                            <p class="label">Humidity</p>
+                            <h3 class="value">--%</h3>
+                        </div>
+                    </div>
+                    <div class="detail-card glass-container" id="wind-card">
+                        <i class="fas fa-wind"></i>
+                        <div class="detail-info">
+                            <p class="label">Wind Speed</p>
+                            <h3 class="value">-- km/h</h3>
+                        </div>
+                    </div>
+                    <div class="detail-card glass-container" id="pressure-card">
+                        <i class="fas fa-gauge-high"></i>
+                        <div class="detail-info">
+                            <p class="label">Pressure</p>
+                            <h3 class="value">-- hPa</h3>
+                        </div>
+                    </div>
+                    <div class="detail-card glass-container" id="visibility-card">
+                        <i class="fas fa-eye"></i>
+                        <div class="detail-info">
+                            <p class="label">Visibility</p>
+                            <h3 class="value">-- km</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Hourly Forecast -->
+                <section class="hourly-forecast glass-container">
+                    <h3>Hourly Forecast</h3>
+                    <div class="hourly-scroll" id="hourly-container">
+                        <!-- Hourly items injected via JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Bottom Section: 5-Day Forecast & Sun/AQI -->
+        <div class="bottom-grid">
+            <section class="daily-forecast glass-container">
+                <h3>5-Day Forecast</h3>
+                <div class="daily-list" id="daily-container">
+                    <!-- Daily items injected via JS -->
+                </div>
+            </section>
+
+            <section class="extra-details glass-container">
+                <div class="sun-details">
+                    <div class="sun-card">
+                        <i class="fas fa-sun"></i>
+                        <div>
+                            <p>Sunrise</p>
+                            <span id="sunrise-time">--:--</span>
+                        </div>
+                    </div>
+                    <div class="sun-card">
+                        <i class="fas fa-moon"></i>
+                        <div>
+                            <p>Sunset</p>
+                            <span id="sunset-time">--:--</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="aqi-card">
+                    <div class="aqi-header">
+                        <p>Air Quality Index</p>
+                        <span id="aqi-status" class="status-badge">--</span>
+                    </div>
+                    <div class="aqi-value" id="aqi-value">--</div>
+                </div>
+                <div class="uv-card">
+                    <div class="uv-info">
+                        <h4>UV Index</h4>
+                        <div class="value" id="uv-value">--</div>
+                    </div>
+                    <span id="uv-badge" class="uv-badge">--</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal hidden">
+        <div class="modal-content glass-container">
+            <i class="fas fa-circle-exclamation"></i>
+            <h3>Oops!</h3>
+            <p id="error-message">City not found. Please try again.</p>
+            <button id="close-modal">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
